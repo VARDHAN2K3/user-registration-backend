@@ -47,7 +47,7 @@ DATABASES = {
 }
 
 CORS_ALLOWED_ORIGINS = [
-    origin.strip()
+    origin.strip().rstrip("/")
     for origin in os.getenv(
         "CORS_ALLOWED_ORIGINS",
         "https://user-registration-frontend-56wx.onrender.com,http://localhost:5173",
