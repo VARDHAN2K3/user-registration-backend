@@ -47,10 +47,12 @@ DATABASES = {
 }
 
 CORS_ALLOWED_ORIGINS = [
-    os.getenv(
-    "CORS_ALLOWED_ORIGINS", "http://localhost:5173"
-).split(","),
-'https://user-registration-frontend-56wx.onrender.com/'
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "https://user-registration-frontend-56wx.onrender.com,http://localhost:5173",
+    ).split(",")
+    if origin.strip()
 ]
 
 MEDIA_URL = "/media/"
